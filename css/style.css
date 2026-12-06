@@ -42,7 +42,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+    font-size: 16px;
     min-height: 70px;
 
     .header-logo {
@@ -57,9 +57,7 @@ header {
         justify-content: center;
     }
 
-    .header-menu-list {
-        column-gap: 60px;
-    }
+
 
     .but-signIn {
         text-decoration: underline;
@@ -69,7 +67,9 @@ header {
         column-gap: 35px;
     }
 }
-
+    .header-menu-list {
+        column-gap: 60px;
+    }
 .hero {
     padding-top: 9%;
 }
@@ -111,8 +111,8 @@ header {
     min-height: 500px;
     padding-top: 115px;
     display: flex;
-    align-items: flex-end;
 
+    flex-direction: column;
 }
 
 .discover {
@@ -122,7 +122,7 @@ header {
     justify-content: space-between;
     display: flex;
 
-    column-gap: 70px;
+    column-gap: 20px;
 
     .discover-content {
         row-gap: 29px;
@@ -135,13 +135,20 @@ header {
 
     .bg-image {
         width: 100%;
-        max-width: 500px;
-        aspect-ratio: 500 / 400;
-
+        max-width: 350px;
+        aspect-ratio: 1;
+        z-index: -150;
         background-image: url(../image/discover.png);
         background-repeat: no-repeat;
         background-position: center left;
         background-size: cover;
+    }
+}
+
+@media(max-width:767px) {
+    .discover {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }
 
@@ -173,7 +180,7 @@ main {
 
 .section-proposition {
     margin-bottom: 33px;
-    padding-top: 150px;
+    padding-top: 100px;
     position: relative;
 
 }
@@ -194,12 +201,14 @@ main {
     height: 272px;
     position: absolute;
     top: 0;
-    transform: translateY(-25%);
+    transform: translateY(-50%);
+    z-index: -100;
 }
 
 .different-section::before {
     right: 0;
-    transform: scaleX(-1) translateY(-25%);
+    transform: scaleX(-1) translateY(-70%);
+
 }
 
 .proposition-carte {
@@ -364,12 +373,14 @@ main {
     background: url(../image/cup.png);
     right: 0;
     transform: translateX(-100%);
+    background-size: contain;
 }
 
 .chance-content {
     color: var(--white);
     width: 100%;
     gap: 22px;
+    z-index: 4;
 
     h2 {
         color: var(--white);
@@ -381,12 +392,13 @@ main {
     }
 }
 
+
 footer {
     color: var(--white);
 }
 
 .footer-top {
-    min-height: 374px;
+    min-height: 380px;
     padding-block: 80px;
     text-align: center;
     background: linear-gradient(rgba(96, 56, 9, 0.8), rgba(96, 56, 9, 0.8)), url(../image/bg-chance.png);
@@ -394,7 +406,7 @@ footer {
     background-position: top center;
     align-items: center;
     justify-content: center;
-        position: relative;
+    position: relative;
 }
 
 .footer-top-header {
@@ -408,27 +420,32 @@ footer {
         margin-bottom: 26px;
     }
 }
-.footer-top::before,.footer-top::after{
+
+.footer-top::before,
+.footer-top::after {
     position: absolute;
     content: "";
     width: 444px;
     height: 358px;
-    
+
 }
-.footer-top::before{
+
+.footer-top::before {
     background: url(../image/footer-before.png);
     background-repeat: no-repeat;
     left: 0;
-    transform: translate(0,40%);
+    transform: translate(0, 40%);
 }
-.footer-top::after{
+
+.footer-top::after {
     background: url(../image/footer-after.png);
     background-repeat: no-repeat;
     right: 0;
-    transform: translate(36%,36%);
+    transform: translate(36%, 36%);
     z-index: 0;
 }
-.footer-top-form {
+
+form {
     height: 66px;
     background-color: var(--milk);
     max-width: 642px;
@@ -440,7 +457,7 @@ footer {
 
     input {
         width: 100%;
-        height: 100%;
+
         background: transparent;
         border: none;
         padding: 16px 26px;
@@ -473,12 +490,12 @@ footer {
 }
 
 .footer-bottom {
-        background:  url(../image/fotter_image.png);
-        background-position: bottom center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        min-height: 492px;
-        padding-block: 162px 72px;
+    background: url(../image/fotter_image.png);
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 492px;
+    padding-block: 162px 72px;
 }
 
 .footer-bottom-body {
@@ -486,7 +503,7 @@ footer {
     align-items: stretch;
     justify-content: start;
     width: 100%;
-    gap: 66px;
+    gap: 30px;
 
 }
 
@@ -496,27 +513,31 @@ footer {
     min-width: 136px;
     max-width: 410px;
     min-height: 258px;
-    justify-content: space-between;
-    h4{
+
+    h4 {
         font-size: 26px;
         margin-bottom: 31px;
     }
-    p{
-        
+
+    p {
+
         font-size: 14px;
         line-height: 22px;
     }
-    ul{
-        li{
+
+    ul {
+        li {
             margin-bottom: 25px;
             font-size: 18px;
         }
     }
 
 }
-    .item-1{
-        gap: 20px;
-    }
+
+.item-1 {
+    gap: 20px;
+}
+
 .bottom-logo {
     font-size: 54px;
 }
@@ -526,4 +547,91 @@ footer {
     display: flex;
     align-items: center;
     gap: 20px;
+}
+.show{
+    display: none;
+}
+.mob{
+    row-gap: 30px;
+}
+.mob-list{
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+.menu-mob-list{
+    min-height: 100vh;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #190f0f;
+    padding: 20px;
+    row-gap: 50px;
+    align-items: flex-end;
+}
+.menu-mob{
+    display: none;
+}
+@media(max-width:1280px) {
+    .section-chance::after {
+        transform: translateX(-50%);
+    }
+}
+@media(max-width:1100px) {
+.hero {
+    padding-top: 40%;
+}
+}
+@media(max-width:1024px) {
+    .section-chance::after {
+        transform: translate(3%, 5%);
+    }
+
+    .footer-bottom-body {
+        flex-wrap: wrap;
+    }
+
+    .item-1 {
+        min-width: 100%;
+    }
+}
+@media(max-width:930px) {
+        .header-menu-list {
+        column-gap: 30px;
+    }
+}
+@media(max-width:768px) {
+
+
+    .footer-top::after,
+    .footer-top::before {
+        display: none;
+    }
+
+    .footer-bottom-body {
+        column-gap: 23px;
+    }
+    .header {
+
+    font-size: 14px;
+
+
+
+
+}
+}
+
+@media(max-width:767px) {
+
+    .section-chance::after,
+    .section-chance::before {
+        display: none;
+    }
+    .header-menu,.header-menu-list, .header>.header-button{
+        display: none;
+    }
+    .menu-mob{
+        display: block;
+    }
+
 }
