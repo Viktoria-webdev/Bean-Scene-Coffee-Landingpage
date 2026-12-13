@@ -108,8 +108,12 @@ header {
     background-color: var(--gelb);
     color: var(--black);
     border-radius: 24px;
+    transition: all 0.3s ease-in;
 }
-
+.button:hover{
+    background-color: var(--black) ;
+    color: var(--gelb);
+}
 .discover-section {
     min-height: 500px;
     padding-top: 115px;
@@ -759,6 +763,12 @@ form {
 @media (max-width: 768px) {
     .slider-item {
         padding: 60px 60px;
+    }
+    .feedback::before {
+        display: none;
+    }
+    .feedback::after{
+        z-index:-100;
     }
 }
 
